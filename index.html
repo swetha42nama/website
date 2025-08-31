@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Premier Schools Exhibition – Landing Page</title>
+  <meta name="description" content="Premier Schools Exhibition landing page – accessible, responsive, and fast." />
+  <link rel="preload" as="image" href="assets/hero-1.svg">
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" role="banner">
+    <div class="site-header__inner">
+      <a href="#" class="site-header__brand" aria-label="Premier Schools Exhibition – Home">
+        <span class="site-header__logo" aria-hidden="true">PSE</span>
+        <span class="site-header__title">Premier Schools Exhibition</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <ul class="site-nav__list">
+          <li class="site-nav__item"><a class="site-nav__link" href="#choose">Schools</a></li>
+          <li class="site-nav__item"><a class="site-nav__link" href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+
+  <div class="container">
+
+    <div class="left">
+      <h1>Discover Gurugram’s Top 30+ Schools</h1>
+      <p>ALL IN ONE PLACE</p>
+      <div class="event-box">
+        Apparel House, Sec 44 Gurugram <br>
+        2-3 August 2025 | Sat-Sun | 10AM - 6PM
+      </div>
+    </div>
+
+
+<div class="image-columns">
+
+ 
+  <div class="column col1">
+    <img src="assets/Imgg1.png" alt="Image 1">
+    <img src="assets/imgg2.png" alt="Image 2">
+  </div>
+
+
+  <div class="column col2">
+    <div class="scroll scroll-slow">
+      <img src="assets/imgg3.png" alt="Image 3">
+      <img src="assets/imgg4.png" alt="Image 4">
+      <img src="assets/imgg5.png" alt="Image 5">
+      <img src="assets/imgg6.png" alt="Image 6">
+    </div>
+  </div>
+
+ 
+  <div class="column col3">
+    <div class="scroll scroll-fast">
+      <img src="assets/imgg7.png" alt="Image 7">
+      <img src="assets/imgg8.png" alt="Image 8">
+      <img src="assets/imgg9.png" alt="Image 9">
+      <img src="assets/imgg10.png" alt="Image 10">
+    </div>
+  </div>
+
+</div>
+
+
+
+</div>
+
+
+    <div class="form-box">
+      <h2>Enquire Now</h2>
+      <form id="enquiryForm">
+        <input type="text" id="parentName" placeholder="Parent’s Name">
+        <input type="tel" id="phone" placeholder="Phone Number">
+        <input type="text" id="grade" placeholder="Which grade are you looking for?">
+        <button type="submit">SUBMIT</button>
+      </form>
+      <p id="formMsg" style="color: #ffda9b; margin-top: 10px;"></p>
+    </div>
+  </div>
+
+  <script>
+    // ---- DRAG & DROP FOR CENTER IMAGES ----
+    const grid = document.getElementById("imageGrid");
+    let draggedItem = null;
+
+    grid.addEventListener("dragstart", e => {
+      if (e.target.tagName === "IMG") {
+        draggedItem = e.target;
+        setTimeout(() => e.target.classList.add("dragging"), 0);
+      }
+    });
+
+    grid.addEventListener("dragend", e => {
+      if (e.target.tagName === "IMG") {
+        e.target.classList.remove("dragging");
+        draggedItem = null;
+      }
+    });
+
+    grid.addEventListener("dragover", e => {
+      e.preventDefault();
+      const afterElement = getDragAfterElement(grid, e.clientY);
+      if (afterElement == null) {
+        grid.appendChild(draggedItem);
+      } else {
+        grid.insertBefore(draggedItem, afterElement);
+      }
+    });
+
+    function getDragAfterElement(container, y) {
+      const draggableElements = [...container.querySelectorAll("img:not(.dragging)")];
+      return draggableElements.reduce((closest, child) => {
+        const box = child.getBoundingClientRect();
+        const offset = y - box.top - box.height / 2;
+        if (offset < 0 && offset > closest.offset) {
+          return { offset: offset, element: child };
+        } else {
+          return closest;
+        }
+      }, { offset: Number.NEGATIVE_INFINITY }).element;
+    }
+
+    // ---- FORM VALIDATION ----
+    document.getElementById("enquiryForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      const name = document.getElementById("parentName").value.trim();
+      const phone = document.getElementById("phone").value.trim();
+      const grade = document.getElementById("grade").value.trim();
+      const msg = document.getElementById("formMsg");
+
+      if (!name || !phone || !grade) {
+        msg.textContent = "⚠ Please fill out all fields!";
+        return;
+      }
+
+      if (!/^[0-9]{10}$/.test(phone)) {
+        msg.textContent = "⚠ Please enter a valid 10-digit phone number!";
+        return;
+      }
+
+      msg.textContent = "✅ Thank you! We will contact you soon.";
+      document.getElementById("enquiryForm").reset();
+    });
+  </script>
+
+ <!-- Section Title -->
+<h2 class="section-title">Participating Schools</h2>
+
+
+</div>
+
+
+
+<!-- First Image ABOVE the title -->
+<div class="top-image">
+  <img src="assets/first_image.png" alt="Top Banner" />
+</div>
+
+
+
+    <!-- Participating Schools: sling animation -->
+    <section class="logos" aria-labelledby="logos-title" role="region">
+      <h2 id="logos-title" class="section-title" >Participating Schools</h2>
+      <div class="logos__marquee" aria-label="Participating school logos – row one">
+        <ul class="logos__track logos__track--ltr" tabindex="0">
+          <li class="logos__item"><img src="assets/img1.png" alt="School 1"></li>
+          <li class="logos__item"><img src="assets/img2.png" alt="School 2"></li>
+          <li class="logos__item"><img src="assets/img3.png" alt="School 3"></li>
+          <li class="logos__item"><img src="assets/img4.png" alt="School 4"></li>
+          <li class="logos__item"><img src="assets/img5.png" alt="School 5"></li>
+          <li class="logos__item"><img src="assets/img6.png" alt="School 6"></li>
+          <!-- <li class="logos__item"><img src="assets/logo-7.svg" alt="School 7"></li>
+          <li class="logos__item"><img src="assets/logo-8.svg" alt="School 8"></li> -->
+        </ul>
+      </div>
+      <div class="logos__marquee" aria-label="Participating school logos – row two">
+        <ul class="logos__track logos__track--rtl" tabindex="0">
+          <li class="logos__item"><img src="assets/img1.png" alt="School 1"></li>
+          <li class="logos__item"><img src="assets/img2.png" alt="School 2"></li>
+          <li class="logos__item"><img src="assets/img3.png" alt="School 3"></li>
+          <li class="logos__item"><img src="assets/img4.png" alt="School 4"></li>
+          <li class="logos__item"><img src="assets/img5.png" alt="School 5"></li>
+          <li class="logos__item"><img src="assets/img6.png" alt="School 6"></li>
+          <!-- <li class="logos__item"><img src="assets/logo-7.svg" alt="School 7"></li>
+          <li class="logos__item"><img src="assets/logo-8.svg" alt="School 8"></li> -->
+        </ul>
+      </div>
+ 
+    </section>
+
+
+
+
+
+
+
+    <!-- Choose the School -->
+    <section id="choose" class="choose" aria-labelledby="choose-title" role="region">
+      <h2 id="choose-title" class="section-title">Choose the School That Fits You  Best</h2>
+      <div class="choose__grid" data-mobile-slider>
+        <article class="card card--school">
+          <img class="card__media" src="assets/card1.png" alt="CBSE Schools">
+       
+        </article>
+        <article class="card card--school">
+          <img class="card__media" src="assets/card2.png" alt="ICSE Schools">
+          <!-- <div class="card__body">
+            <h3 class="card__title">ICSE</h3>
+            <p class="card__text">Find ICSE schools known for balanced academics.</p>
+          </div> -->
+        </article>
+        <article class="card card--school">
+          <img class="card__media" src="assets/card3.png" alt="International Schools">
+          <!-- <div class="card__body">
+            <h3 class="card__title">International</h3>
+            <p class="card__text">IB/Cambridge schools with global exposure.</p>
+          </div> -->
+        </article>
+        <article class="card card--school">
+          <img class="card__media" src="assets/card4.png" alt="State Board Schools">
+          <!-- <div class="card__body">
+            <h3 class="card__title">State Board</h3>
+            <p class="card__text">Solid fundamentals with local curricula.</p>
+          </div> -->
+        </article>
+      </div>
+      <div class="choose__pagination" aria-hidden="true"></div>
+    </section>
+
+
+
+
+     <!-- Three images below "Choose the School That Fits You Best" -->
+     <div class="three-images">
+      <img src="assets/imag1.png" alt="Banner 1" />
+      <img src="assets/imag2.png" alt="Banner 2" />
+      <img src="assets/imag3.png" alt="Banner 3" />
+     </div>
+
+
+
+
+
+  <!-- </main> -->
+
+  <footer class="site-footer" role="contentinfo">
+    <p>© <span id="year"></span> Premier Schools Exhibition</p>
+  </footer>
+
+  <script src="js/main.js" defer></script>
+</body>
+</html>
